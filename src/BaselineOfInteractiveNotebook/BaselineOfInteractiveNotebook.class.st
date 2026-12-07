@@ -1,34 +1,21 @@
 Class {
-	#name : #BaselineOfInteractiveNotebook,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfInteractiveNotebook
+	#name : 'BaselineOfInteractiveNotebook',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfInteractiveNotebook',
+	#package : 'BaselineOfInteractiveNotebook'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfInteractiveNotebook >> baseline: spec [
 
 	<baseline>
 	spec for: #common do: [
 		self microdown: spec.
-		spec package: 'InteractiveNotebookPresenter' ].
-
-	spec
-		for: #'pharo11.x'
-		do: [ spec package: 'InteractiveNotebook-Pharo11Compatibility' ]
+		spec package: 'InteractiveNotebookPresenter' ]
 ]
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfInteractiveNotebook >> microdown: spec [
 
-	spec for: #( #'pharo11.x' #'pharo10.x' ) do: [
-		spec
-			baseline: 'Microdown'
-			with: [
-			spec repository: 'github://pillar-markup/Microdown:v2.4.1/src' ] ].
-
-	spec for: #( #'pharo12.x' ) do: [
-		spec
-			baseline: 'Microdown'
-			with: [
-			spec repository: 'github://pillar-markup/Microdown:Pharo12/src' ] ]
+	spec baseline: 'Microdown' with: [ spec repository: 'github://pillar-markup/Microdown:v2.13.1/src' ]
 ]
